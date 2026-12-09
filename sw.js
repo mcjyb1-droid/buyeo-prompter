@@ -1,6 +1,6 @@
 // 홈 화면 앱을 인터넷 없이도 열 수 있게 앱 파일을 저장해 둠
-const CACHE='buyeo-prompter-1.0.5-1793945120277';
-const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','lib/jszip.min.js','lib/pako.min.js','lib/pdf.min.js','lib/pdf.worker.min.js'];
+const CACHE='buyeo-prompter-1.1.0-1796781499';
+const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','lib/jszip.min.js','lib/pako.min.js','lib/pdf.min.js','lib/pdf.worker.min.js','guide.html','guide/1-home.png','guide/2-start.png','guide/3-key.png','guide/4-key-ok.png','guide/5-write.png','guide/6-options.png','guide/7-prompter.png','guide/8-settings.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
