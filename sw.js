@@ -6,6 +6,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET') return;
+  if(u.pathname.includes('/downloads/')) return; // 설치 파일은 저장해 두지 않음
   if(u.origin===location.origin){
     // 앱 화면: 인터넷이 되면 새 버전을, 안 되면 저장해 둔 것을
     e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r;}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
